@@ -355,8 +355,8 @@
     <div class="calc-grid">
       <div>
         <div class="form-group"><label>Service Type</label><select id="serviceType" onchange="calcQuote()"><option value="boiler_repair">Boiler Repair</option><option value="boiler_install">Boiler Installation</option><option value="conversion">Oil-to-Gas Conversion</option><option value="furnace">Furnace Repair / Service</option><option value="waterheater">Hot Water Heater</option><option value="tuneup">Annual Tune-Up</option></select></div>
-        <div class="form-group"><label>Home Size (sq ft)</label><input type="range" id="homeSize" min="400" max="4000" step="100" value="1200" oninput="calcQuote()"><div class="range-row"><span class="range-val">400 sq ft</span><span class="range-cur" id="sizeDisplay">1,200 sq ft</span><span class="range-val">4,000 sq ft</span></div></div>
-        <div class="form-group"><label>System Age (years)</label><input type="range" id="sysAge" min="0" max="30" value="10" oninput="calcQuote()"><div class="range-row"><span class="range-val">Brand new</span><span class="range-cur" id="ageDisplay">10 years</span><span class="range-val">30+ yrs</span></div></div>
+        <div class="form-group"><label>Number of Floors / Units</label><select id="floors" onchange="calcQuote()"><option value="1">1 floor / studio apartment</option><option value="2">2 floors / small house</option><option value="3">3 floors / multi-family</option><option value="4">4+ floors / large building</option></select></div>
+        <div class="form-group"><label>Last Time System Was Serviced</label><select id="lastService" onchange="calcQuote()"><option value="recent">Within the last year</option><option value="few">2–5 years ago</option><option value="long">5–10 years ago</option><option value="never">Never / Unknown</option></select></div>
         <div class="form-group"><label>Urgency</label><select id="urgency" onchange="calcQuote()"><option value="standard">Standard (schedule within a week)</option><option value="priority">Priority (within 48 hrs)</option><option value="emergency">Emergency (today/tonight)</option></select></div>
       </div>
       <div class="calc-result">
@@ -474,7 +474,32 @@
 function initBA(id){const c=document.getElementById('ba'+id),a=document.getElementById('after'+id),d=document.getElementById('div'+id);if(!c)return;let drag=false;function set(p){p=Math.max(5,Math.min(95,p));a.style.clipPath=`inset(0 ${100-p}% 0 0)`;d.style.left=p+'%';}set(50);function pos(e){const r=c.getBoundingClientRect();return((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*100;}c.addEventListener('mousedown',e=>{drag=true;set(pos(e));});c.addEventListener('touchstart',e=>{drag=true;set(pos(e));},{passive:true});window.addEventListener('mousemove',e=>{if(drag)set(pos(e));});window.addEventListener('touchmove',e=>{if(drag)set(pos(e));},{passive:true});window.addEventListener('mouseup',()=>drag=false);window.addEventListener('touchend',()=>drag=false);}
 [1,2,3,4,5,6].forEach(initBA);
 function filterGallery(t,b){document.querySelectorAll('.gtab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.gallery-item').forEach(i=>{i.style.display=(t==='all'||i.dataset.type===t)?'block':'none';});}
-function calcQuote(){const s=document.getElementById('serviceType').value,sz=parseInt(document.getElementById('homeSize').value),age=parseInt(document.getElementById('sysAge').value);document.getElementById('sizeDisplay').textContent=sz.toLocaleString()+' sq ft';document.getElementById('ageDisplay').textContent=age===0?'Brand new':age+' years';const base={boiler_repair:120,boiler_install:3500,conversion:2800,furnace:99,waterheater:800,tuneup:80},labor={boiler_repair:0.05,boiler_install:0.15,conversion:0.08,furnace:0.04,waterheater:0.02,tuneup:0.01},parts={boiler_repair:120,boiler_install:400,conversion:600,furnace:80,waterheater:150,tuneup:20};let d=base[s],l=Math.round(sz*labor[s]),p=parts[s]+(age>15?100:0),total=d+l+p;document.getElementById('quotePrice').textContent='$'+total.toLocaleString();document.getElementById('rb1').textContent='$'+d;document.getElementById('rb2').textContent='$'+l;document.getElementById('rb3').textContent='$'+p;document.getElementById('rb4').textContent='$0 — Never';}
+function calcQuote(){
+  const s=document.getElementById('serviceType').value;
+  const floors=document.getElementById('floors').value;
+  const lastService=document.getElementById('lastService').value;
+  const urgency=document.getElementById('urgency').value;
+
+  const base={boiler_repair:120,boiler_install:3500,conversion:2800,furnace:99,waterheater:800,tuneup:80};
+  const floorMult={1:1,2:1.25,3:1.6,4:2.2};
+  const serviceMult={recent:1,few:1.1,long:1.25,never:1.4};
+  const urgencyAdd={standard:0,priority:0,emergency:150};
+
+  let d=base[s];
+  let laborBase={boiler_repair:180,boiler_install:800,conversion:1200,furnace:150,waterheater:200,tuneup:60};
+  let partsBase={boiler_repair:120,boiler_install:400,conversion:600,furnace:80,waterheater:150,tuneup:20};
+
+  let l=Math.round(laborBase[s]*floorMult[floors]*serviceMult[lastService]);
+  let p=Math.round(partsBase[s]*serviceMult[lastService]);
+  let u=urgencyAdd[urgency];
+  let total=d+l+p+u;
+
+  document.getElementById('quotePrice').textContent='$'+total.toLocaleString();
+  document.getElementById('rb1').textContent='$'+d;
+  document.getElementById('rb2').textContent='$'+l;
+  document.getElementById('rb3').textContent='$'+p;
+  document.getElementById('rb4').textContent=u>0?'+$'+u+' emergency':'$0 — Never';
+}
 calcQuote();
 let yr=2026,mo=4;
 function renderCalendar(){const grid=document.getElementById('calGrid'),label=document.getElementById('calMonthLabel'),months=['January','February','March','April','May','June','July','August','September','October','November','December'];label.textContent=months[mo]+' '+yr;const dows=['Su','Mo','Tu','We','Th','Fr','Sa'];let html=dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');const first=new Date(yr,mo,1).getDay(),days=new Date(yr,mo+1,0).getDate(),today=new Date(),avail=[2,3,5,7,9,10,12,14,16,17,19,21,23,24,26,28,30];for(let i=0;i<first;i++)html+=`<div class="cal-day empty"></div>`;for(let d=1;d<=days;d++){const date=new Date(yr,mo,d),isPast=date<new Date(today.getFullYear(),today.getMonth(),today.getDate()),isToday=date.toDateString()===today.toDateString();let cls='cal-day';if(isPast)cls+=' past';else if(isToday)cls+=' today';if(avail.includes(d)&&!isPast)cls+=' has-slot';const oc=isPast?'':` onclick="selectDay(this)"`;html+=`<div class="${cls}"${oc}>${d}</div>`;}grid.innerHTML=html;}
