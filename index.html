@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palomino Heating LLC — Jersey City, NJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body { font-family: 'DM Sans', sans-serif; color: #1c1c1c; background: #fff; line-height: 1.6; overflow-x: hidden; max-width: 100vw; }
+  :root {
+    --orange: #d4500a;
+    --orange-light: #e8611a;
+    --orange-dark: #a83c06;
+    --navy: #1b2340;
+    --dark: #111418;
+    --charcoal: #1e2228;
+    --warm-dark: #1a1208;
+    --cream: #fdf8f3;
+    --text: #1c1c1c;
+    --muted: #6b7280;
+    --white: #ffffff;
+    --border: #e5e7eb;
+    --light: #f9f6f2;
+  }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; background: rgba(17,20,24,0.97); backdrop-filter: blur(12px); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 66px; border-bottom: 2px solid var(--orange); }
+  .nav-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--white); letter-spacing: 0.02em; line-height: 1.1; }
+  .nav-logo span { color: var(--orange); }
+  .nav-logo small { display: block; font-size: 0.58rem; font-weight: 400; color: rgba(255,255,255,0.4); letter-spacing: 0.12em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta { background: var(--orange); color: var(--white); border: none; padding: 0.5rem 1rem; border-radius: 5px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s; white-space: nowrap; }
+  .nav-cta:hover { background: var(--orange-dark); }
+
+  #home { min-height: 100vh; background: url('https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=1600&q=80') center center / cover no-repeat; display: flex; align-items: center; padding: 100px 5% 60px; position: relative; overflow: hidden; }
+  #home::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, rgba(17,20,24,0.95) 0%, rgba(26,18,8,0.88) 55%, rgba(30,15,5,0.75) 100%); pointer-events: none; }
+  .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .hero-line { width: 32px; height: 2px; background: var(--orange); }
+  .hero-tag { font-size: 0.72rem; font-weight: 600; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; }
+  .hero-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2.8rem, 5.5vw, 4.8rem); font-weight: 800; color: var(--white); line-height: 0.95; letter-spacing: 0.01em; margin-bottom: 1.5rem; }
+  .hero-title em { color: var(--orange); font-style: normal; display: block; }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: 1rem; max-width: 420px; margin-bottom: 2.5rem; line-height: 1.7; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-primary { background: var(--orange); color: var(--white); border: none; padding: 0.875rem 2rem; border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.3); padding: 0.875rem 2rem; border-radius: 6px; font-size: 0.95rem; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.2s; }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
+  .stat { background: rgba(255,255,255,0.04); padding: 1.25rem; text-align: center; }
+  .stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--orange); }
+  .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.45); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .hero-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(212,80,10,0.25); border-radius: 14px; padding: 2rem; backdrop-filter: blur(4px); }
+  .hero-card-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.25rem; }
+  .service-chip { display: flex; align-items: center; gap: 0.75rem; background: rgba(255,255,255,0.05); border-radius: 8px; padding: 0.8rem 1rem; margin-bottom: 0.6rem; border: 1px solid rgba(255,255,255,0.07); transition: border-color 0.2s; }
+  .service-chip:hover { border-color: rgba(212,80,10,0.4); }
+  .chip-icon { font-size: 1.3rem; }
+  .chip-text { font-size: 0.875rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+  .chip-badge { margin-left: auto; font-size: 0.68rem; background: rgba(212,80,10,0.2); color: var(--orange); padding: 0.2rem 0.5rem; border-radius: 4px; white-space: nowrap; }
+  .avail-strip { margin-top: 1.25rem; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); border-radius: 8px; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: rgba(255,255,255,0.75); }
+  .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; box-shadow: 0 0 8px rgba(34,197,94,0.6); }
+
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .section-line { width: 24px; height: 2px; background: var(--orange); }
+  .section-tag { font-size: 0.68rem; font-weight: 700; color: var(--orange); letter-spacing: 0.14em; text-transform: uppercase; }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 800; color: var(--navy); line-height: 1; margin-bottom: 1rem; }
+  .section-title.light { color: var(--white); }
+  .section-sub { color: var(--muted); max-width: 520px; font-size: 1rem; }
+
+  #services { background: var(--cream); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .service-card { background: var(--white); border-radius: 12px; padding: 1.75rem; border: 1px solid var(--border); transition: all 0.25s; position: relative; overflow: hidden; }
+  .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--orange); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+  .service-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .sc-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .sc-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .sc-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 0.875rem; }
+  .sc-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; color: var(--orange); background: rgba(212,80,10,0.08); padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  #gallery { background: var(--charcoal); }
+  .gallery-tabs { display: flex; gap: 0; margin: 2.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .gtab { padding: 0.75rem 1.25rem; background: transparent; border: none; font-size: 0.78rem; font-weight: 600; cursor: pointer; color: rgba(255,255,255,0.4); letter-spacing: 0.08em; text-transform: uppercase; font-family: 'DM Sans', sans-serif; transition: all 0.2s; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .gtab.active { color: var(--orange); border-bottom-color: var(--orange); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .gallery-item { border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: #222; }
+  .ba-container { position: relative; height: 220px; overflow: hidden; cursor: col-resize; user-select: none; }
+  .ba-panel { position: absolute; top: 0; left: 0; height: 100%; width: 100%; }
+  .ba-after { clip-path: inset(0 50% 0 0); }
+  .ba-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: white; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; }
+  .ba-handle { width: 34px; height: 34px; border-radius: 50%; background: white; border: 2px solid rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--navy); font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.25); cursor: col-resize; }
+  .ba-labels { display: flex; justify-content: space-between; padding: 0.5rem 0.75rem; font-size: 0.72rem; font-weight: 600; }
+  .ba-label-before { color: rgba(255,255,255,0.4); }
+  .ba-label-after { color: var(--orange); }
+  .gi-info { padding: 0.75rem 1rem 1rem; }
+  .gi-title { font-weight: 600; font-size: 0.875rem; color: var(--white); }
+  .gi-meta { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem; }
+
+  #quote { background: var(--warm-dark); }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .form-group select { width: 100%; background: rgba(255,255,255,0.07); color: var(--white); border: 1px solid rgba(255,255,255,0.12); padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.9rem; font-family: 'DM Sans', sans-serif; cursor: pointer; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
+  .form-group select option { background: #1e2228; }
+  .form-group select:focus { border-color: var(--orange); }
+  input[type="range"] { -webkit-appearance: none; width: 100%; height: 5px; background: rgba(255,255,255,0.15); border-radius: 99px; outline: none; }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 19px; height: 19px; border-radius: 50%; background: var(--orange); cursor: pointer; }
+  .range-row { display: flex; justify-content: space-between; margin-top: 0.4rem; }
+  .range-val { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+  .range-cur { font-size: 0.875rem; font-weight: 600; color: var(--orange); }
+  .calc-result { background: rgba(255,255,255,0.04); border: 1px solid rgba(212,80,10,0.25); border-radius: 14px; padding: 2rem; }
+  .result-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 0.5rem; }
+  .result-price { font-family: 'Barlow Condensed', sans-serif; font-size: 4rem; font-weight: 800; color: var(--orange); line-height: 1; margin-bottom: 0.25rem; }
+  .result-note { font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-bottom: 2rem; }
+  .rb-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .rb-row:last-child { border-bottom: none; }
+  .rb-item { font-size: 0.875rem; color: rgba(255,255,255,0.55); }
+  .rb-val { font-size: 0.875rem; font-weight: 600; color: var(--white); }
+  .calc-book-btn { width: 100%; background: var(--orange); color: var(--white); border: none; padding: 1rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 1.5rem; transition: background 0.2s; font-family: 'DM Sans', sans-serif; }
+  .calc-book-btn:hover { background: var(--orange-dark); }
+
+  #book { background: var(--light); }
+  .booking-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+  .booking-info h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+  .why-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+  .why-check { width: 20px; height: 20px; border-radius: 50%; background: rgba(212,80,10,0.1); color: var(--orange); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; flex-shrink: 0; margin-top: 2px; font-weight: 700; }
+  .contact-strip { background: var(--charcoal); border-radius: 10px; padding: 1.25rem; }
+  .cs-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0; }
+  .cs-row + .cs-row { border-top: 1px solid rgba(255,255,255,0.07); }
+  .cs-icon { font-size: 1rem; }
+  .cs-text { font-size: 0.875rem; color: rgba(255,255,255,0.8); }
+  .booking-form { background: var(--white); border-radius: 14px; border: 1px solid var(--border); padding: 2rem; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+  .bf-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-bottom: 1.5rem; }
+  .bf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .bf-full { grid-column: 1/-1; }
+  .bf-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .bf-group label { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+  .bf-group input, .bf-group select, .bf-group textarea { border: 1px solid var(--border); border-radius: 7px; padding: 0.7rem 0.875rem; font-size: 0.875rem; font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--light); outline: none; transition: border-color 0.2s; }
+  .bf-group input:focus, .bf-group select:focus, .bf-group textarea:focus { border-color: var(--orange); background: white; }
+  .time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 0.4rem; }
+  .slot { padding: 0.5rem; text-align: center; border-radius: 6px; border: 1px solid var(--border); font-size: 0.75rem; cursor: pointer; transition: all 0.15s; color: var(--text); background: transparent; font-family: 'DM Sans', sans-serif; }
+  .slot:hover { border-color: var(--orange); color: var(--orange); }
+  .slot.selected { background: var(--orange); color: white; border-color: var(--orange); }
+  .slot.unavailable { opacity: 0.3; cursor: not-allowed; }
+  .bf-submit { width: 100%; background: var(--navy); color: white; border: none; padding: 1rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; margin-top: 1.25rem; transition: background 0.2s; font-family: 'DM Sans', sans-serif; }
+  .bf-submit:hover { background: var(--orange); }
+  .booking-success { display: none; text-align: center; padding: 3rem 1rem; }
+  .success-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .success-title { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 700; color: var(--navy); }
+  .success-sub { color: var(--muted); margin-top: 0.5rem; }
+  .mini-cal { margin-top: 0.5rem; }
+  .cal-month { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+  .cal-month span { font-weight: 600; font-size: 0.875rem; color: var(--navy); }
+  .cal-nav { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 1rem; }
+  .cal-nav:hover { color: var(--orange); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-dow { text-align: center; font-size: 0.67rem; color: var(--muted); font-weight: 700; padding-bottom: 4px; text-transform: uppercase; }
+  .cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; cursor: pointer; transition: all 0.15s; color: var(--text); border-radius: 5px; }
+  .cal-day:hover:not(.empty):not(.past) { background: rgba(212,80,10,0.1); }
+  .cal-day.today { background: var(--orange); color: white; font-weight: 700; }
+  .cal-day.selected { background: var(--navy); color: white; }
+  .cal-day.past { color: var(--border); cursor: default; }
+  .cal-day.empty { cursor: default; }
+  .cal-day.has-slot { position: relative; }
+  .cal-day.has-slot::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--orange); }
+
+  #location { background: var(--white); }
+  .map-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+  .info-row { display: flex; gap: 1rem; align-items: flex-start; padding: 0.875rem 0; border-bottom: 1px solid var(--border); }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon { font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+  .info-label { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .info-val { font-size: 0.9rem; color: var(--text); margin-top: 0.3rem; line-height: 1.6; }
+
+  #reviews { background: var(--cream); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .review-card { background: var(--white); border-radius: 12px; border: 1px solid var(--border); padding: 1.75rem; position: relative; }
+  .review-card::before { content: '"'; font-family: 'Barlow Condensed', sans-serif; font-size: 5rem; line-height: 0.8; color: var(--orange); opacity: 0.12; position: absolute; top: 1rem; right: 1.25rem; }
+  .stars { color: #f59e0b; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 0.875rem; }
+  .review-text { font-size: 0.875rem; color: #4b5563; line-height: 1.7; margin-bottom: 1.25rem; }
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+  .reviewer-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: white; flex-shrink: 0; }
+  .reviewer-name { font-weight: 600; font-size: 0.85rem; color: var(--navy); }
+  .reviewer-loc { font-size: 0.72rem; color: var(--muted); }
+
+  footer { background: var(--dark); padding: 3rem 5%; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 800; color: white; }
+  .footer-logo span { color: var(--orange); }
+  .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--orange); }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.2); margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.07); text-align: center; max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+  .demo-banner { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: rgba(17,20,24,0.95); color: white; padding: 0.5rem 1.25rem; border-radius: 99px; font-size: 0.75rem; border: 1px solid rgba(212,80,10,0.4); z-index: 998; white-space: nowrap; pointer-events: none; }
+  .demo-banner span { color: var(--orange); font-weight: 700; }
+
+  .chat-bubble { position: fixed; bottom: 24px; right: 24px; z-index: 1000; width: 54px; height: 54px; border-radius: 50%; background: var(--orange); color: white; border: none; cursor: pointer; box-shadow: 0 4px 20px rgba(212,80,10,0.5); font-size: 1.3rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .chat-bubble:hover { background: var(--orange-dark); transform: scale(1.07); }
+  .chat-window { position: fixed; bottom: 90px; right: 24px; z-index: 1000; width: 340px; background: white; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.18); border: 1px solid var(--border); display: none; flex-direction: column; overflow: hidden; max-height: 500px; }
+  .chat-window.open { display: flex; }
+  .chat-header { background: var(--navy); color: white; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem; border-top: 3px solid var(--orange); }
+  .chat-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+  .chat-name { font-weight: 600; font-size: 0.875rem; }
+  .chat-status { font-size: 0.72rem; color: rgba(255,255,255,0.5); }
+  .chat-close { margin-left: auto; background: none; border: none; color: white; cursor: pointer; font-size: 1rem; opacity: 0.6; }
+  .chat-close:hover { opacity: 1; }
+  .chat-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; min-height: 240px; }
+  .msg { max-width: 85%; }
+  .msg-bot { align-self: flex-start; }
+  .msg-user { align-self: flex-end; }
+  .msg-bubble { padding: 0.65rem 0.9rem; border-radius: 10px; font-size: 0.85rem; line-height: 1.5; }
+  .msg-bot .msg-bubble { background: var(--light); color: var(--text); border-radius: 4px 10px 10px 10px; border: 1px solid var(--border); }
+  .msg-user .msg-bubble { background: var(--orange); color: white; border-radius: 10px 10px 4px 10px; }
+  .chat-quick { padding: 0.5rem 0.75rem 0; display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .quick-btn { padding: 0.3rem 0.65rem; border: 1px solid var(--orange); color: var(--orange); background: transparent; font-size: 0.75rem; border-radius: 99px; cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+  .quick-btn:hover { background: var(--orange); color: white; }
+  .chat-input-row { padding: 0.75rem; border-top: 1px solid var(--border); display: flex; gap: 0.5rem; }
+  .chat-input { flex: 1; border: 1px solid var(--border); border-radius: 7px; padding: 0.6rem 0.875rem; font-size: 0.85rem; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s; }
+  .chat-input:focus { border-color: var(--orange); }
+  .chat-send { background: var(--orange); color: white; border: none; border-radius: 7px; padding: 0.6rem 1rem; cursor: pointer; font-size: 0.85rem; transition: background 0.2s; font-family: 'DM Sans', sans-serif; }
+  .chat-send:hover { background: var(--orange-dark); }
+  .typing-indicator { display: none; align-items: center; gap: 4px; padding: 0.65rem 0.9rem; background: var(--light); border-radius: 4px 10px 10px 10px; border: 1px solid var(--border); width: fit-content; }
+  .typing-indicator.show { display: flex; }
+  .typing-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: bounce 1.2s infinite; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+  @media (max-width: 768px) {
+    html, body { overflow-x: hidden; max-width: 100vw; }
+    .hero-inner, .services-grid, .gallery-grid, .calc-grid, .booking-grid, .map-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .nav-cta { font-size: 0.72rem; padding: 0.4rem 0.65rem; }
+    .nav-logo { font-size: 1.1rem; }
+    .bf-grid { grid-template-columns: 1fr; }
+    .chat-bubble { right: 12px; bottom: 12px; width: 46px; height: 46px; font-size: 1rem; }
+    .chat-window { right: 12px; bottom: 70px; width: calc(100vw - 24px); }
+    .demo-banner { font-size: 0.65rem; bottom: 68px; max-width: 85vw; white-space: normal; text-align: center; }
+    section { padding: 60px 4%; }
+    nav { padding: 0 4%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Palomino <span>Heating</span> LLC<small>Jersey City, NJ · Since 2005</small></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li>
+    <li><a href="#quote">Quote</a></li><li><a href="#book">Book</a></li><li><a href="#location">Location</a></li>
+  </ul>
+  <a href="tel:+12018520606" class="nav-cta">📞 (201) 852-0606</a>
+</nav>
+
+<section id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><div class="hero-line"></div><span class="hero-tag">🔥 24/7 Emergency Heating Service · Jersey City, NJ</span></div>
+      <h1 class="hero-title">Jersey City's<em>Heating Experts.</em></h1>
+      <p class="hero-sub">Boilers, furnaces, oil-to-gas conversions — Jose and his team respond within the hour, 24 hours a day, 7 days a week. No overtime charges. Ever.</p>
+      <div class="hero-actions">
+        <a href="tel:+12018520606" class="btn-primary">📞 Call (201) 852-0606</a>
+        <a href="#book" class="btn-outline">Book Online</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Always Available</div></div>
+        <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">200+ Reviews</div></div>
+        <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Yrs Experience</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Our Specialties</div>
+      <div class="service-chip"><div class="chip-icon">🔥</div><span class="chip-text">Boiler Repair & Installation</span><span class="chip-badge">Our #1 Service</span></div>
+      <div class="service-chip"><div class="chip-icon">🔄</div><span class="chip-text">Oil-to-Gas Conversions</span><span class="chip-badge">Specialist</span></div>
+      <div class="service-chip"><div class="chip-icon">🌡️</div><span class="chip-text">Furnace Repair & Service</span><span class="chip-badge">All Brands</span></div>
+      <div class="service-chip"><div class="chip-icon">💧</div><span class="chip-text">Hot Water Heater Service</span><span class="chip-badge">Same Day</span></div>
+      <div class="avail-strip"><div class="avail-dot"></div>Available now — No heat? Call anytime, day or night.</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="section-line"></div><span class="section-tag">What We Do</span></div>
+    <h2 class="section-title">Heating Services</h2>
+    <p class="section-sub">Family-owned since 2005. We specialize in oil burners and gas heating — trusted by hundreds of Jersey City families and building owners.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="sc-icon">🔥</div><div class="sc-title">Boiler Repair & Service</div><p class="sc-desc">No heat? Leaking boiler? We diagnose and fix all boiler types — steam, hot water, gas and oil. Same-day response in most cases.</p><span class="sc-tag">Our Core Specialty</span></div>
+      <div class="service-card"><div class="sc-icon">🔄</div><div class="sc-title">Oil-to-Gas Conversions</div><p class="sc-desc">Convert your oil boiler to cleaner, cheaper gas. Jose charges thousands less than competitors — and stands behind every conversion.</p><span class="sc-tag">Save Thousands</span></div>
+      <div class="service-card"><div class="sc-icon">🛠️</div><div class="sc-title">Boiler Installation</div><p class="sc-desc">Full boiler replacement and new installation. We carry and install all major brands with clean, code-compliant work every time.</p><span class="sc-tag">All Brands</span></div>
+      <div class="service-card"><div class="sc-icon">🌡️</div><div class="sc-title">Furnace Repair & Tune-Up</div><p class="sc-desc">Furnace not firing? Annual tune-ups to keep it running efficiently all winter. Jose and Bobby diagnose fast and fix it right.</p><span class="sc-tag">Gas & Oil Furnaces</span></div>
+      <div class="service-card"><div class="sc-icon">💧</div><div class="sc-title">Hot Water Heater</div><p class="sc-desc">Water heater installation and repair. We carry common units on the truck for same-day replacement when yours goes out.</p><span class="sc-tag">Same-Day Install</span></div>
+      <div class="service-card"><div class="sc-icon">⚡</div><div class="sc-title">24/7 Emergency Calls</div><p class="sc-desc">No heat at 3AM in a New Jersey winter? Call us. We respond within the hour — and we never charge overtime. Not even on holidays.</p><span class="sc-tag">No Overtime Charge</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="section-line"></div><span class="section-tag" style="color:var(--orange)">Our Work</span></div>
+    <h2 class="section-title light">Before & After Gallery</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.45)">Drag the slider to see the transformation. Real boiler and heating jobs across Jersey City.</p>
+    <div class="gallery-tabs">
+      <button class="gtab active" onclick="filterGallery('all',this)">All Work</button>
+      <button class="gtab" onclick="filterGallery('boiler',this)">Boilers</button>
+      <button class="gtab" onclick="filterGallery('furnace',this)">Furnaces</button>
+      <button class="gtab" onclick="filterGallery('conversion',this)">Conversions</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-type="boiler">
+        <div class="ba-container" id="ba1"><div class="ba-panel ba-before"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75" style="width:100%;height:100%;object-fit:cover;filter:grayscale(65%) brightness(0.6);" alt="Before"></div><div class="ba-panel ba-after" id="after1"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=75" style="width:100%;height:100%;object-fit:cover;" alt="After"></div><div class="ba-divider" id="div1"><div class="ba-handle">↔</div></div></div>
+        <div class="ba-labels"><span class="ba-label-before">Before</span><span class="ba-label-after">After</span></div>
+        <div class="gi-info"><div class="gi-title">Boiler Repair — Jersey City</div><div class="gi-meta">No heat call · Diagnosed & fixed same day</div></div>
+      </div>
+      <div class="gallery-item" data-type="furnace">
+        <div class="ba-container" id="ba2"><div class="ba-panel ba-before"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=75" style="width:100%;height:100%;object-fit:cover;filter:grayscale(55%) brightness(0.6);" alt="Before"></div><div class="ba-panel ba-after" id="after2"><img src="https://images.unsplash.com/photo-1635048424329-a9bfb146d7aa?w=600&q=75" style="width:100%;height:100%;object-fit:cover;" alt="After"></div><div class="ba-divider" id="div2"><div class="ba-handle">↔</div></div></div>
+        <div class="ba-labels"><span class="ba-label-before">Before</span><span class="ba-label-after">After</span></div>
+        <div class="gi-info"><div class="gi-title">Furnace Replacement — Bayonne</div><div class="gi-meta">Old unit removed · New system installed</div></div>
+      </div>
+      <div class="gallery-item" data-type="conversion">
+        <div class="ba-container" id="ba3"><div class="ba-panel ba-before"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=75" style="width:100%;height:100%;object-fit:cover;filter:grayscale(60%) brightness(0.55);" alt="Before"></div><div class="ba-panel ba-after" id="after3"><img src="https://images.unsplash.com/photo-1565945887714-d5139f4eb0ce?w=600&q=75" style="width:100%;height:100%;object-fit:cover;" alt="After"></div><div class="ba-divider" id="div3"><div class="ba-handle">↔</div></div></div>
+        <div class="ba-labels"><span class="ba-label-before">Oil System</span><span class="ba-label-after">Gas System</span></div>
+        <div class="gi-info"><div class="gi-title">Oil-to-Gas Conversion — Jersey City</div><div class="gi-meta">Full conversion · Thousands saved on fuel</div></div>
+      </div>
+      <div class="gallery-item" data-type="boiler">
+        <div class="ba-container" id="ba4"><div class="ba-panel ba-before"><img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=75" style="width:100%;height:100%;object-fit:cover;filter:grayscale(60%) brightness(0.55);" alt="Before"></div><div class="ba-panel ba-after" id="after4"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=75" style="width:100%;height:100%;object-fit:cover;object-position:bottom;" alt="After"></div><div class="ba-divider" id="div4"><div class="ba-handle">↔</div></div></div>
+        <div class="ba-labels"><span class="ba-label-before">Before</span><span class="ba-label-after">After</span></div>
+        <div class="gi-info"><div class="gi-title">Boiler Tune-Up — Hoboken</div><div class="gi-meta">Full cleaning & inspection · System optimized</div></div>
+      </div>
+      <div class="gallery-item" data-type="furnace">
+        <div class="ba-container" id="ba5"><div class="ba-panel ba-before"><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=75" style="width:100%;height:100%;object-fit:cover;filter:sepia(30%) grayscale(40%) brightness(0.55);" alt="Before"></div><div class="ba-panel ba-after" id="after5"><img src="https://images.unsplash.com/photo-1635048424329-a9bfb146d7aa?w=600&q=75" style="width:100%;height:100%;object-fit:cover;object-position:top;" alt="After"></div><div class="ba-divider" id="div5"><div class="ba-handle">↔</div></div></div>
+        <div class="ba-labels"><span class="ba-label-before">Before</span><span class="ba-label-after">After</span></div>
+        <div class="gi-info"><div class="gi-title">Emergency Furnace Repair — Weehawken</div><div class="gi-meta">3AM call · Fixed within the hour</div></div>
+      </div>
+      <div class="gallery-item" data-type="conversion">
+        <div class="ba-container" id="ba6"><div class="ba-panel ba-before"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=75" style="width:100%;height:100%;object-fit:cover;filter:grayscale(70%) brightness(0.5);" alt="Before"></div><div class="ba-panel ba-after" id="after6"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=75" style="width:100%;height:100%;object-fit:cover;" alt="After"></div><div class="ba-divider" id="div6"><div class="ba-handle">↔</div></div></div>
+        <div class="ba-labels"><span class="ba-label-before">Old Oil</span><span class="ba-label-after">New Gas</span></div>
+        <div class="gi-info"><div class="gi-title">Gas Line & Boiler Conversion — Union City</div><div class="gi-meta">Full conversion · Cleaner & cheaper heat</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="section-line"></div><span class="section-tag">Instant Estimate</span></div>
+    <h2 class="section-title light">How Much Will It Cost?</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.5)">Get a quick ballpark estimate. No email required — just an honest number.</p>
+    <div class="calc-grid">
+      <div>
+        <div class="form-group"><label>Service Type</label><select id="serviceType" onchange="calcQuote()"><option value="boiler_repair">Boiler Repair</option><option value="boiler_install">Boiler Installation</option><option value="conversion">Oil-to-Gas Conversion</option><option value="furnace">Furnace Repair / Service</option><option value="waterheater">Hot Water Heater</option><option value="tuneup">Annual Tune-Up</option></select></div>
+        <div class="form-group"><label>Home Size (sq ft)</label><input type="range" id="homeSize" min="400" max="4000" step="100" value="1200" oninput="calcQuote()"><div class="range-row"><span class="range-val">400 sq ft</span><span class="range-cur" id="sizeDisplay">1,200 sq ft</span><span class="range-val">4,000 sq ft</span></div></div>
+        <div class="form-group"><label>System Age (years)</label><input type="range" id="sysAge" min="0" max="30" value="10" oninput="calcQuote()"><div class="range-row"><span class="range-val">Brand new</span><span class="range-cur" id="ageDisplay">10 years</span><span class="range-val">30+ yrs</span></div></div>
+        <div class="form-group"><label>Urgency</label><select id="urgency" onchange="calcQuote()"><option value="standard">Standard (schedule within a week)</option><option value="priority">Priority (within 48 hrs)</option><option value="emergency">Emergency (today/tonight)</option></select></div>
+      </div>
+      <div class="calc-result">
+        <div class="result-label">Estimated Cost</div>
+        <div class="result-price" id="quotePrice">$395</div>
+        <div class="result-note">Ballpark only · Final price confirmed on-site · Free estimates on installs</div>
+        <div>
+          <div class="rb-row"><span class="rb-item">Diagnostic / service call</span><span class="rb-val" id="rb1">$120</span></div>
+          <div class="rb-row"><span class="rb-item">Labor (estimated)</span><span class="rb-val" id="rb2">$180</span></div>
+          <div class="rb-row"><span class="rb-item">Parts (if needed)</span><span class="rb-val" id="rb3">$95</span></div>
+          <div class="rb-row"><span class="rb-item">Overtime charge</span><span class="rb-val" id="rb4">$0 — Never</span></div>
+        </div>
+        <button class="calc-book-btn" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book This Service →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="section-line"></div><span class="section-tag">Schedule Service</span></div>
+    <h2 class="section-title">Book an Appointment</h2>
+    <p class="section-sub">Pick a date and time — or just call anytime at (201) 852-0606.</p>
+    <div class="booking-grid">
+      <div class="booking-info">
+        <h3>Why Choose Palomino Heating?</h3>
+        <ul class="why-list">
+          <li><div class="why-check">✓</div> Open 24 hours, 7 days a week</li>
+          <li><div class="why-check">✓</div> Never an overtime charge — guaranteed</li>
+          <li><div class="why-check">✓</div> Oil-to-gas conversion specialists since 2005</li>
+          <li><div class="why-check">✓</div> Family-owned — Jose personally oversees every job</li>
+          <li><div class="why-check">✓</div> 4.9 stars · trusted by 200+ NJ families</li>
+        </ul>
+        <div class="contact-strip">
+          <div class="cs-row"><span class="cs-icon">📞</span><span class="cs-text">(201) 852-0606</span></div>
+          <div class="cs-row"><span class="cs-icon">📍</span><span class="cs-text">228 Cator Ave, Jersey City, NJ 07305</span></div>
+          <div class="cs-row"><span class="cs-icon">🕐</span><span class="cs-text">Open 24 Hours · 7 Days a Week</span></div>
+        </div>
+      </div>
+      <div class="booking-form" id="bookingForm">
+        <div class="bf-title">Schedule Your Visit</div>
+        <div class="bf-grid">
+          <div class="bf-group"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="bf-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+          <div class="bf-group bf-full"><label>Phone</label><input type="tel" placeholder="(201) 555-0000"></div>
+          <div class="bf-group bf-full"><label>Email</label><input type="email" placeholder="john@email.com"></div>
+          <div class="bf-group bf-full"><label>Service Needed</label><select><option>Boiler Repair</option><option>Boiler Installation</option><option>Oil-to-Gas Conversion</option><option>Furnace Repair / Service</option><option>Hot Water Heater</option><option>Annual Tune-Up</option><option>Emergency — No Heat</option><option>Other</option></select></div>
+          <div class="bf-group bf-full"><label>Select a Date</label><div class="mini-cal"><div class="cal-month"><button class="cal-nav" onclick="changeMonth(-1)">‹</button><span id="calMonthLabel">May 2026</span><button class="cal-nav" onclick="changeMonth(1)">›</button></div><div class="cal-grid" id="calGrid"></div></div></div>
+          <div class="bf-group bf-full"><label>Available Times</label><div class="time-slots"><button class="slot" onclick="selectSlot(this)">8:00 AM</button><button class="slot" onclick="selectSlot(this)">10:00 AM</button><button class="slot unavailable">12:00 PM</button><button class="slot" onclick="selectSlot(this)">2:00 PM</button><button class="slot" onclick="selectSlot(this)">4:00 PM</button><button class="slot unavailable">6:00 PM</button><button class="slot" onclick="selectSlot(this)">8:00 PM</button><button class="slot" onclick="selectSlot(this)">Any Time</button></div></div>
+          <div class="bf-group bf-full"><label>Notes (optional)</label><textarea rows="3" placeholder="Describe the issue — boiler brand, age, what's happening..."></textarea></div>
+        </div>
+        <button class="bf-submit" onclick="submitBooking()">Confirm Appointment →</button>
+      </div>
+      <div class="booking-success" id="bookingSuccess"><div class="success-icon">✅</div><div class="success-title">Booking Confirmed!</div><p class="success-sub">Jose will call you to confirm shortly. For emergencies, call (201) 852-0606 directly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="section-line"></div><span class="section-tag">Find Us</span></div>
+    <h2 class="section-title">Location & Hours</h2>
+    <p class="section-sub">Serving Jersey City, Hoboken, Bayonne, Weehawken, Union City, Harrison, and all of Hudson County.</p>
+    <div class="map-grid">
+      <div>
+        <div class="info-row"><span class="info-icon">📍</span><div><div class="info-label">Address</div><div class="info-val">228 Cator Ave<br>Jersey City, NJ 07305</div></div></div>
+        <div class="info-row"><span class="info-icon">📞</span><div><div class="info-label">Phone</div><a href="tel:+12018520606" style="font-size:1rem;color:var(--orange);font-weight:600;text-decoration:none;display:block;margin-top:0.3rem;">(201) 852-0606</a></div></div>
+        <div class="info-row"><span class="info-icon">🕐</span><div><div class="info-label">Hours</div><div class="info-val"><strong>Open 24 Hours</strong><br>Monday – Sunday · No holidays</div></div></div>
+        <div class="info-row"><span class="info-icon">🗺️</span><div><div class="info-label">Service Area</div><div class="info-val">Jersey City · Hoboken · Bayonne<br>Weehawken · Union City · Harrison</div></div></div>
+        <a href="tel:+12018520606" class="btn-primary" style="display:block;text-align:center;margin-top:1.5rem;">📞 Call Now — (201) 852-0606</a>
+      </div>
+      <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.1);border:1px solid var(--border);"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.5!2d-74.09!3d40.6998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2514ac833b8d1%3A0x62419a8412dfdc57!2s228+Cator+Ave%2C+Jersey+City%2C+NJ+07305!5e0!3m2!1sen!2sus!4v1715000000001!5m2!1sen!2sus" width="100%" height="380" style="border:0;display:block;" allowfullscreen="" loading="lazy"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="section-inner">
+    <div class="section-eyebrow"><div class="section-line"></div><span class="section-tag">What People Say</span></div>
+    <h2 class="section-title">Real Reviews</h2>
+    <p class="section-sub">4.9 stars across 200+ reviews. Here's what Jersey City families say about Jose and his team.</p>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Jose came for an emergency 'no heat' call late on a Saturday night within 60 minutes when everyone else said wait until morning. It was 24 degrees outside. He fixed the wiring issues in 45 minutes and only charged $150. That's incredible service."</p><div class="reviewer"><div class="reviewer-avatar">ET</div><div><div class="reviewer-name">Elizabeth T.</div><div class="reviewer-loc">Jersey City, NJ · Google Review</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Jose converted my oil boiler to gas and charged thousands less than every other quote I got. He truly cares about people. Later I had an issue and he came right away — refused to charge me. You don't see people like this in this field."</p><div class="reviewer"><div class="reviewer-avatar">RF</div><div><div class="reviewer-name">Rhonda F.</div><div class="reviewer-loc">Jersey City, NJ · Google Review</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"My old oil furnace broke midnight in a winter freeze. Bobby showed up on the emergency call and had the place warm within the hour. Honest price too. I recommend Palomino to everyone I know in the area."</p><div class="reviewer"><div class="reviewer-avatar">JM</div><div><div class="reviewer-name">James M.</div><div class="reviewer-loc">Jersey City, NJ · Google Review</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Palomino <span>Heating</span> LLC 🔥</div>
+    <div class="footer-links"><a href="#home">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#quote">Quote</a><a href="#book">Book</a><a href="#location">Location</a></div>
+    <a href="tel:+12018520606" class="btn-primary" style="font-size:0.8rem;">📞 (201) 852-0606</a>
+  </div>
+  <div class="footer-copy">© 2026 Palomino Heating LLC · 228 Cator Ave, Jersey City, NJ 07305 · Open 24/7 · Family-owned since 2005</div>
+</footer>
+
+<div class="demo-banner">🔥 <span>Demo Site</span> — Built for Palomino Heating LLC</div>
+
+<button class="chat-bubble" onclick="toggleChat()">💬</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header"><div class="chat-avatar">🔥</div><div><div class="chat-name">Palomino Heating Support</div><div class="chat-status">Available 24/7 · (201) 852-0606</div></div><button class="chat-close" onclick="toggleChat()">✕</button></div>
+  <div class="chat-messages" id="chatMessages"><div class="msg msg-bot"><div class="msg-bubble">Hi! 👋 Welcome to Palomino Heating. No heat? Emergency? We're here 24/7. How can we help?</div></div></div>
+  <div class="chat-quick" id="quickReplies">
+    <button class="quick-btn" onclick="quickReply('I have no heat emergency')">No Heat 🚨</button>
+    <button class="quick-btn" onclick="quickReply('What services do you offer?')">Services</button>
+    <button class="quick-btn" onclick="quickReply('How much does boiler repair cost?')">Pricing</button>
+    <button class="quick-btn" onclick="quickReply('What areas do you serve?')">Service Area</button>
+  </div>
+  <div class="chat-input-row"><input class="chat-input" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()"><button class="chat-send" onclick="sendChat()">Send</button></div>
+</div>
+
+<script>
+function initBA(id){const c=document.getElementById('ba'+id),a=document.getElementById('after'+id),d=document.getElementById('div'+id);if(!c)return;let drag=false;function set(p){p=Math.max(5,Math.min(95,p));a.style.clipPath=`inset(0 ${100-p}% 0 0)`;d.style.left=p+'%';}set(50);function pos(e){const r=c.getBoundingClientRect();return((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width*100;}c.addEventListener('mousedown',e=>{drag=true;set(pos(e));});c.addEventListener('touchstart',e=>{drag=true;set(pos(e));},{passive:true});window.addEventListener('mousemove',e=>{if(drag)set(pos(e));});window.addEventListener('touchmove',e=>{if(drag)set(pos(e));},{passive:true});window.addEventListener('mouseup',()=>drag=false);window.addEventListener('touchend',()=>drag=false);}
+[1,2,3,4,5,6].forEach(initBA);
+function filterGallery(t,b){document.querySelectorAll('.gtab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.gallery-item').forEach(i=>{i.style.display=(t==='all'||i.dataset.type===t)?'block':'none';});}
+function calcQuote(){const s=document.getElementById('serviceType').value,sz=parseInt(document.getElementById('homeSize').value),age=parseInt(document.getElementById('sysAge').value);document.getElementById('sizeDisplay').textContent=sz.toLocaleString()+' sq ft';document.getElementById('ageDisplay').textContent=age===0?'Brand new':age+' years';const base={boiler_repair:120,boiler_install:3500,conversion:2800,furnace:99,waterheater:800,tuneup:80},labor={boiler_repair:0.05,boiler_install:0.15,conversion:0.08,furnace:0.04,waterheater:0.02,tuneup:0.01},parts={boiler_repair:120,boiler_install:400,conversion:600,furnace:80,waterheater:150,tuneup:20};let d=base[s],l=Math.round(sz*labor[s]),p=parts[s]+(age>15?100:0),total=d+l+p;document.getElementById('quotePrice').textContent='$'+total.toLocaleString();document.getElementById('rb1').textContent='$'+d;document.getElementById('rb2').textContent='$'+l;document.getElementById('rb3').textContent='$'+p;document.getElementById('rb4').textContent='$0 — Never';}
+calcQuote();
+let yr=2026,mo=4;
+function renderCalendar(){const grid=document.getElementById('calGrid'),label=document.getElementById('calMonthLabel'),months=['January','February','March','April','May','June','July','August','September','October','November','December'];label.textContent=months[mo]+' '+yr;const dows=['Su','Mo','Tu','We','Th','Fr','Sa'];let html=dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');const first=new Date(yr,mo,1).getDay(),days=new Date(yr,mo+1,0).getDate(),today=new Date(),avail=[2,3,5,7,9,10,12,14,16,17,19,21,23,24,26,28,30];for(let i=0;i<first;i++)html+=`<div class="cal-day empty"></div>`;for(let d=1;d<=days;d++){const date=new Date(yr,mo,d),isPast=date<new Date(today.getFullYear(),today.getMonth(),today.getDate()),isToday=date.toDateString()===today.toDateString();let cls='cal-day';if(isPast)cls+=' past';else if(isToday)cls+=' today';if(avail.includes(d)&&!isPast)cls+=' has-slot';const oc=isPast?'':` onclick="selectDay(this)"`;html+=`<div class="${cls}"${oc}>${d}</div>`;}grid.innerHTML=html;}
+function changeMonth(dir){mo+=dir;if(mo>11){mo=0;yr++;}if(mo<0){mo=11;yr--;}renderCalendar();}
+function selectDay(el){document.querySelectorAll('.cal-day').forEach(d=>d.classList.remove('selected'));el.classList.add('selected');}
+renderCalendar();
+function selectSlot(btn){if(btn.classList.contains('unavailable'))return;document.querySelectorAll('.slot').forEach(s=>s.classList.remove('selected'));btn.classList.add('selected');}
+function submitBooking(){document.getElementById('bookingForm').style.display='none';document.getElementById('bookingSuccess').style.display='block';}
+function toggleChat(){document.getElementById('chatWindow').classList.toggle('open');}
+const R={emergency:"Call Jose RIGHT NOW at (201) 852-0606 — we respond within the hour, 24/7, no overtime charge ever. Don't wait!",services:"We specialize in: Boiler repair & installation, Oil-to-gas conversions, Furnace repair, Hot water heater service, and 24/7 emergency heating. Family-owned since 2005.",pricing:"Free estimates on installs and conversions. Repairs: diagnostic from $120, then parts + labor. We NEVER charge overtime — not even at 3AM or on holidays.",area:"Jersey City, Hoboken, Bayonne, Weehawken, Union City, Harrison, and all of Hudson County.",book:"Book online above, or call (201) 852-0606 directly — Jose answers 24/7.",default:"For fastest help, call Jose at (201) 852-0606 — available 24 hours, 7 days. Or book online above!"};
+function getR(msg){const m=msg.toLowerCase();if(m.includes('emergency')||m.includes('no heat')||m.includes('heat'))return R.emergency;if(m.includes('service')||m.includes('offer'))return R.services;if(m.includes('cost')||m.includes('price')||m.includes('much'))return R.pricing;if(m.includes('area')||m.includes('serve')||m.includes('location'))return R.area;if(m.includes('book')||m.includes('schedule'))return R.book;return R.default;}
+function addMsg(t,s){const msgs=document.getElementById('chatMessages'),d=document.createElement('div');d.className='msg msg-'+s;d.innerHTML=`<div class="msg-bubble">${t}</div>`;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function showTyping(){const msgs=document.getElementById('chatMessages'),d=document.createElement('div');d.className='msg msg-bot';d.id='typingDiv';d.innerHTML=`<div class="typing-indicator show"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function sendChat(){const inp=document.getElementById('chatInput'),msg=inp.value.trim();if(!msg)return;inp.value='';document.getElementById('quickReplies').style.display='none';addMsg(msg,'user');showTyping();setTimeout(()=>{document.getElementById('typingDiv')?.remove();addMsg(getR(msg),'bot');},900+Math.random()*500);}
+function quickReply(t){document.getElementById('quickReplies').style.display='none';addMsg(t,'user');showTyping();setTimeout(()=>{document.getElementById('typingDiv')?.remove();addMsg(getR(t),'bot');},900);}
+</script>
+</body>
+</html>
